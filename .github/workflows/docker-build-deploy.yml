@@ -6,6 +6,7 @@ on:
       - master
 
 jobs:
+
   docker-image:
     runs-on: ubuntu-latest
     steps:
@@ -67,13 +68,13 @@ jobs:
           https://api.render.com/v1/services/${{ secrets.RENDER_SERVICE_ID }}/deploys
           
 
-#  deploy-on-ec2:
+#   deploy-on-ec2:
 #   needs: docker-image
 #   steps:
-#     # 1️⃣ Deploy Docker image to EC2
-#      - name: 🚀 Deploy to EC2
-#        uses: appleboy/ssh-action@v0.1.7
-#        with:
+#      1️⃣ Deploy Docker image to EC2
+#       - name: 🚀 Deploy to EC2
+#         uses: appleboy/ssh-action@v0.1.7
+#         with:
 #          host: ${{ secrets.EC2_HOST }}
 #          username: ${{ secrets.EC2_USER }}
 #          key: ${{ secrets.EC2_KEY }}
