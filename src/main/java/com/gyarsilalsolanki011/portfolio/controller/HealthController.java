@@ -6,12 +6,11 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("/keep-alive")
 public class HealthController {
 
-    @GetMapping("/health")
+    @GetMapping("/health-check")
     public ResponseEntity<String> health() {
-        return ResponseEntity.ok("Portfolio is alive and healthy!");
+        return ResponseEntity.ok("Portfolio is healthy!");
     }
 
 }
