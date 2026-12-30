@@ -3,10 +3,19 @@ spring:
     name: my-portfolio-app
 
 server:
-  port: ${PORT:8080}
+  port: ${SERVER_PORT:8080}
+  address: ${SERVER_ADDRESS:0.0.0.0}
 
+# SendGrid Configuration
 sendgrid:
   api:
     key: ${SENDGRID_API_KEY}
   from:
     email: ${SENDGRID_FROM_EMAIL}
+
+# Render Keep-Alive Configuration
+render:
+  keep-alive:
+    url: ${RENDER_SERVICE_URL}
+    interval-ms: 600000
+    initial-delay-ms: 60000
